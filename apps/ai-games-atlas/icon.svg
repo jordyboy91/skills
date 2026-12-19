@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">AI × Games Atlas</title>
+  <desc id="desc">A glowing atlas star connecting intelligence and play.</desc>
+  <defs>
+	<linearGradient id="bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+	  <stop stop-color="#8aa7ff"/>
+	  <stop offset="0.52" stop-color="#c7a8ff"/>
+	  <stop offset="1" stop-color="#ff9ecf"/>
+	</linearGradient>
+	<radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="translate(64 58) rotate(90) scale(52)">
+	  <stop stop-color="#263c75"/>
+	  <stop offset="1" stop-color="#090d1b"/>
+	</radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="#090d1b"/>
+  <circle cx="64" cy="64" r="48" fill="url(#core)" stroke="url(#bg)" stroke-width="3"/>
+  <path d="M64 25 72 54 101 64 72 72 64 103 56 72 27 64 56 54Z" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="10" fill="#090d1b"/>
+</svg>

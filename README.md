@@ -16,6 +16,18 @@ npx skills add kudosity/skills
 
 Or clone into your agent's skills directory — `~/.claude/skills/`, `.cursor/skills/`, or `.agents/skills/` depending on the host.
 
+## AI × Games Atlas
+
+The repository also contains a dependency-free, installable interactive field guide at [`apps/ai-games-atlas`](apps/ai-games-atlas). It turns the AI, games, and overlap map into a searchable atlas with discipline filters, build/runtime/ecosystem paths, topic field notes, light/dark themes, offline support, and a searchable catalog of all 13 repository skills plus 3 host-runtime capabilities. The catalog is informational: using a skill still requires the relevant authenticated tool, connector, API access, and authorization.
+
+Run it locally from the repository root:
+
+```bash
+python -m http.server 8080 --directory apps/ai-games-atlas
+```
+
+Then open `http://localhost:8080`. Pushes to `main` can publish the app through the [`Deploy AI × Games Atlas`](.github/workflows/deploy-ai-games-atlas.yml) GitHub Pages workflow.
+
 ## Skills
 
 ### Shipped

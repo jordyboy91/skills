@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive map of artificial intelligence, game development, and the systems where they meet.">
+  <meta name="theme-color" content="#0b1020">
+  <title>AI × Games Atlas</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="top">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AI × Games Atlas home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>AI × Games <strong>Atlas</strong></span>
+      </a>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="#explore">Explore</a>
+        <a href="#paths">Paths</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">◐</button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span> A field guide for the next kind of play</p>
+          <h1 id="hero-title">Map the systems where <em>intelligence</em> meets play.</h1>
+          <p class="hero-lede">Explore the full terrain of AI and game development—from model training and rendering pipelines to living worlds, expressive NPCs, and the communities around them.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#explore">Explore the map <span aria-hidden="true">→</span></a>
+            <button class="button button-secondary" id="surprise-button" type="button">Give me a direction <span aria-hidden="true">✦</span></button>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="orbit-core">AI<br><span>×</span><br>PLAY</div>
+          <span class="orbit-label label-one">MODELS</span>
+          <span class="orbit-label label-two">WORLDS</span>
+          <span class="orbit-label label-three">PEOPLE</span>
+        </div>
+        <div class="hero-stats" aria-label="Atlas statistics">
+          <div><strong id="topic-count">14</strong><span>frontiers</span></div>
+          <div><strong id="ai-count">6</strong><span>AI domains</span></div>
+          <div><strong id="game-count">5</strong><span>standalone game domains</span></div>
+          <div><strong id="game-facing-count">8</strong><span>game-facing domains</span></div>
+          <div><strong id="overlap-count">3</strong><span>collision zones</span></div>
+          <div><strong id="repository-skill-count">13</strong><span>repository skills</span></div>
+          <div><strong id="skill-count">16</strong><span>catalogued skills</span></div>
+        </div>
+      </section>
+
+      <section class="explore-section" id="explore" aria-labelledby="explore-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / The atlas</p>
+            <h2 id="explore-title">Find your frontier.</h2>
+          </div>
+          <p class="section-note">Search by discipline, technology, or production question. Select a card to open its field notes.</p>
+        </div>
+
+        <div class="explore-layout">
+          <aside class="control-panel" aria-label="Atlas filters">
+            <div class="search-wrap">
+              <label for="search-input">Search the atlas</label>
+              <div class="search-field">
+                <span aria-hidden="true">⌕</span>
+                <input id="search-input" type="search" placeholder="Try “NPC”, “shader”, or “RAG”" autocomplete="off">
+                <kbd>/</kbd>
+              </div>
+            </div>
+
+            <div class="filter-block">
+              <p class="filter-label">Discipline</p>
+              <div class="filter-list" role="group" aria-label="Filter by discipline">
+                <button class="filter-button is-active" type="button" data-filter-category="all">Everything <span>14</span></button>
+                <button class="filter-button" type="button" data-filter-category="ai">AI beyond games <span>6</span></button>
+                <button class="filter-button" type="button" data-filter-category="games">Games beyond AI <span>5</span></button>
+                <button class="filter-button" type="button" data-filter-category="overlap">AI × Games <span>3</span></button>
+              </div>
+            </div>
+
+            <div class="filter-block">
+              <p class="filter-label">Where it lives</p>
+              <div class="mode-list" role="group" aria-label="Filter by production layer">
+                <button class="mode-button is-active" type="button" data-filter-mode="all"><span class="mode-dot dot-all"></span>All layers</button>
+                <button class="mode-button" type="button" data-filter-mode="build"><span class="mode-dot dot-build"></span>Inside the build</button>
+                <button class="mode-button" type="button" data-filter-mode="runtime"><span class="mode-dot dot-runtime"></span>Inside the runtime</button>
+                <button class="mode-button" type="button" data-filter-mode="ecosystem"><span class="mode-dot dot-ecosystem"></span>Inside the ecosystem</button>
+              </div>
+            </div>
+
+            <button class="reset-button" id="reset-button" type="button">Reset filters <span aria-hidden="true">↺</span></button>
+          </aside>
+
+          <div class="results-panel">
+            <div class="results-header">
+              <div>
+                <p class="eyebrow">Your view</p>
+                <h3 id="results-title">All frontiers</h3>
+              </div>
+              <span class="result-count" id="result-count" role="status">14 results</span>
+            </div>
+            <div class="topic-grid" id="topic-grid"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span class="empty-icon" aria-hidden="true">⌁</span>
+              <h3>No frontier found.</h3>
+              <p>Try a broader search or reset the filters to see the full atlas.</p>
+              <button class="button button-secondary" id="empty-reset" type="button">Show everything</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="paths-section" id="paths" aria-labelledby="paths-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / Choose a path</p>
+            <h2 id="paths-title">Three ways to enter the map.</h2>
+          </div>
+          <p class="section-note">The overlap is not one feature. It is a stack of decisions across production, runtime, and community.</p>
+        </div>
+        <div class="path-grid">
+          <button class="path-card path-build" type="button" data-path-mode="build">
+            <span class="path-number">01</span>
+            <span class="path-icon" aria-hidden="true">⌘</span>
+            <span class="path-title">Build the pipeline</span>
+            <span class="path-copy">Use AI to draft assets, code, animation, tests, and telemetry workflows without losing authorial control.</span>
+            <span class="path-link">Explore build layers <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="path-card path-runtime" type="button" data-path-mode="runtime">
+            <span class="path-number">02</span>
+            <span class="path-icon" aria-hidden="true">◈</span>
+            <span class="path-title">Shape the runtime</span>
+            <span class="path-copy">Design NPC cognition, adaptive difficulty, learned opponents, and worlds that respond without becoming incoherent.</span>
+            <span class="path-link">Explore runtime layers <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="path-card path-ecosystem" type="button" data-path-mode="ecosystem">
+            <span class="path-number">03</span>
+            <span class="path-icon" aria-hidden="true">◎</span>
+            <span class="path-title">Design the ecosystem</span>
+            <span class="path-copy">Make room for UGC, moderation, localization, provenance, anti-cheat, and the people who sustain the game.</span>
+            <span class="path-link">Explore ecosystem layers <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="skills-section" id="skills" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / The toolbox</p>
+            <h2 id="skills-title">Every installed skill, in one view.</h2>
+          </div>
+          <p class="section-note">Use the library to discover repository skills and host-runtime capabilities across research, messaging, build, performance, and review. Skills guide work; they do not grant credentials or provider access.</p>
+        </div>
+
+        <div class="capability-strip" aria-label="Atlas capabilities">
+          <div class="capability-item"><span class="capability-icon" aria-hidden="true">⌕</span><span><strong>Search</strong><small>Find frontiers and skills instantly.</small></span></div>
+          <div class="capability-item"><span class="capability-icon" aria-hidden="true">◈</span><span><strong>Navigate</strong><small>Follow build, runtime, and ecosystem paths.</small></span></div>
+          <div class="capability-item"><span class="capability-icon" aria-hidden="true">↗</span><span><strong>Field notes</strong><small>Open focused questions and scope.</small></span></div>
+          <div class="capability-item"><span class="capability-icon" aria-hidden="true">◎</span><span><strong>Portable</strong><small>No runtime credentials or dependencies.</small></span></div>
+        </div>
+
+        <div class="skills-toolbar">
+          <label class="skill-search-wrap" for="skill-search">Find a skill
+            <span class="skill-search-field"><span aria-hidden="true">⌕</span><input id="skill-search" type="search" placeholder="Try “research”, “SMS”, or “Replit”" autocomplete="off"><kbd>/</kbd></span>
+          </label>
+          <span class="result-count" id="skill-result-count" role="status">16 skills</span>
+        </div>
+        <div class="skill-grid" id="skill-grid"></div>
+        <p class="skills-note">Repository skill links open their source on GitHub; host-runtime entries are supplied by the current agent host. Live actions still require the relevant authenticated tool, connector, API access, and explicit authorization.</p>
+      </section>
+
+      <section class="detail-section" id="detail-panel" aria-labelledby="detail-title">
+        <div class="detail-ambient" aria-hidden="true"></div>
+        <div class="detail-content">
+          <p class="eyebrow" id="detail-kicker">Selected frontier</p>
+          <div class="detail-heading-row">
+            <div>
+              <h2 id="detail-title">Start with a card.</h2>
+              <p class="detail-subtitle" id="detail-subtitle">Choose any frontier above to open its field notes.</p>
+            </div>
+            <span class="detail-badge" id="detail-badge">Atlas note</span>
+          </div>
+          <p class="detail-description" id="detail-description">The useful question is rarely “Can AI do this?” Start with the player experience, production constraint, or community contract you are trying to improve.</p>
+          <div class="detail-columns">
+            <div>
+              <p class="detail-label">What belongs here</p>
+              <ul class="detail-list" id="detail-topics">
+                <li>Select a topic to see its scope.</li>
+              </ul>
+            </div>
+            <div class="detail-callout">
+              <p class="detail-label">A good starting question</p>
+              <p id="detail-question">What should remain authored, deterministic, and legible to the player?</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <p class="eyebrow">04 / About the atlas</p>
+        <h2 id="about-title">A map, not a mandate.</h2>
+        <p>This atlas is a thinking tool for teams working across AI and games. It keeps adjacent disciplines visible, makes the collision zones explicit, and treats safety, provenance, performance, and player trust as part of the design—not as afterthoughts.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>AI × Games Atlas</span>
+      <span>Built as a portable, dependency-free field guide.</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
