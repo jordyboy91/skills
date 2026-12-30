@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://renfield.local/schemas/skill-registry.schema.json",
+  "title": "Renfield Skill Registry Record",
+  "description": "Evidence-backed record for a discovered skill and one agent/scope installation instance.",
+  "type": "object",
+  "required": [
+    "skill_id",
+    "name",
+    "source",
+    "status",
+    "updated_at"
+  ],
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": ["repository"],
+      "properties": {
+        "repository": { "type": "string", "format": "uri" },
+        "skill_path": { "type": "string" },
+        "maintainer": { "type": "string" },
+        "commit": { "type": "string" },
+        "license": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "discovery": {
+      "type": "object",
+      "properties": {
+        "catalog_url": { "type": "string", "format": "uri" },
+        "install_count": { "type": ["integer", "null"], "minimum": 0 },
+        "github_stars": { "type": ["integer", "null"], "minimum": 0 },
+        "last_activity": { "type": ["string", "null"], "format": "date-time" },
+        "discovered_at": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "audit_status": {
+          "type": "string",
+          "enum": ["not_checked", "pass", "warn", "fail", "unavailable"]
+        },
+        "audits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["provider", "status"],
+            "properties": {
+              "provider": { "type": "string" },
+              "status": { "type": "string" },
+              "url": { "type": ["string", "null"], "format": "uri" },
+              "checked_at": { "type": ["string", "null"], "format": "date-time" },
+              "notes": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "manual_review": { "type": "string", "enum": ["not_started", "in_progress", "passed", "rejected"] },
+        "permissions": { "type": "array", "items": { "type": "string" } },
+        "risks": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "deployment": {
+      "type": "object",
+      "properties": {
+        "agent": { "type": "string" },
+        "scope": { "type": "string", "enum": ["project", "global"] },
+        "install_path": { "type": "string" },
+        "version": { "type": "string" },
+        "installed_at": { "type": ["string", "null"], "format": "date-time" },
+        "verified_at": { "type": ["string", "null"], "format": "date-time" },
+        "verification_evidence": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "approved": { "type": "boolean" },
+        "approved_by": { "type": "string" },
+        "approved_at": { "type": "string", "format": "date-time" },
+        "approved_scope": { "type": "string", "enum": ["project", "global"] }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "discovered",
+        "under_review",
+        "approved",
+        "rejected",
+        "installed",
+        "enabled",
+        "update_available",
+        "disabled",
+        "removed",
+        "verification_failed"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "recorded_at"],
+        "properties": {
+          "kind": { "type": "string" },
+          "value": { "type": "string" },
+          "url": { "type": ["string", "null"], "format": "uri" },
+          "recorded_at": { "type": "string", "format": "date-time" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}
